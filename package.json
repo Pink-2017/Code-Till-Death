@@ -1,0 +1,16 @@
+{
+  "name": "till-death-v2",
+  "version": "2.0.0",
+  "description": "Code Editor v2.4.1 — Till Death V2 on Cloudflare Workers + Durable Objects SQLite",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.10.0"
+  }
+}

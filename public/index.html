@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="#TillDeath" />
+  <title>Code Editor v2.4.1</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fail-Closed Hardware Crypto Warning -->
+  <div id="cryptoFatalScreen" class="login-screen" hidden>
+    <div class="login-box">
+      <h1>⚠️ Compiler Error</h1>
+      <p class="login-sub">Hardware Crypto Module Missing (HTTPS or localhost required).</p>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <h1>🔧 Code Editor v2.4.1</h1>
+      <p class="login-sub">Enter your credentials:</p>
+      <input type="text" id="roomAliasInput" placeholder="room alias" autocomplete="off" />
+      <input type="text" id="usernameInput" placeholder="username" autocomplete="off" />
+      <input type="password" id="pinInput" placeholder="personal PIN" autocomplete="off" />
+      <input type="password" id="roomKeyInput" placeholder="room encryption key" autocomplete="off" />
+      <input type="password" id="claimSecretInput" placeholder="claim secret (first-time setup)" autocomplete="off" hidden />
+      <button id="loginBtn" type="button">Initialize Session</button>
+      <div class="auth-switch-row">
+        <button id="toggleClaimBtn" type="button" class="link-btn">First time? Claim handle / Init room</button>
+        <button id="switchAccountBtn" type="button" class="link-btn" hidden>Switch user / room</button>
+      </div>
+      <p id="loginError" class="login-error" hidden></p>
+    </div>
+  </div>
+
+  <!-- Chat Container -->
+  <div class="chat-container" id="chatContainer">
+    <div class="header">
+      <div class="header-left" id="brandTapArea">
+        <span>Till Death</span>
+        <span>• Advanced C++ Development</span>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" id="statusDot" title="Connection status"></span>
+        <span class="user-info" id="currentUser"></span>
+        <button id="decryptModeToggle" class="decrypt-mode-toggle" type="button" title="Toggle Decrypt Mode (Ctrl+/)">
+          <span id="decryptModeText">D</span>
+        </button>
+        <button id="alertsBtn" class="panic-btn" type="button" title="Enable Build Alerts">🔔</button>
+        <button id="panicBtn" class="panic-btn" type="button" title="Panic Hide (Esc)">Err</button>
+        <button id="clearBtn" class="clear-btn" type="button">🧹 Clear</button>
+        <div id="decryptModeIndicator" class="decrypt-mode-indicator">🔓 ON</div>
+      </div>
+    </div>
+
+    <div class="messages-area" id="messagesArea"></div>
+    <div class="typing-indicator" id="typingIndicator"></div>
+
+    <div id="replyBanner" class="reply-banner" hidden>
+      <span id="replyBannerText"></span>
+      <button id="cancelReplyBtn" type="button" class="reply-cancel-btn">×</button>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <input type="file" id="photoInput" accept="image/*" hidden />
+        <button class="photo-btn" id="photoBtn" type="button" title="Attach encrypted buffer">📷</button>
+        <textarea id="messageInput" rows="1" placeholder="//Code"></textarea>
+        <button class="send-btn" id="sendBtn" type="button">Compile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fake Compiler Error Panic Overlay -->
+  <div id="panicOverlay" class="panic-overlay" hidden>
+    <div class="panic-box">
+      <div class="panic-header">
+        <span id="panicTitle" class="panic-title">g++: fatal error: segmentation fault (core dumped)</span>
+        <button id="retryBuildBtn" class="retry-btn" type="button">Retry Build</button>
+      </div>
+      <pre class="panic-log">In file included from /usr/include/c++/13/vector:66,
+                 from main.cpp:4:
+/usr/include/c++/13/bits/stl_vector.h:1128:34: error: invalid use of incomplete type 'struct NodeBuffer'
+ 1128 |       { return *(this->_M_impl._M_start + __n); }
+      |                                               ^
+main.cpp:84:19: note: in instantiation of member function 'std::vector&lt;int&gt;::operator[]'
+   84 |     int median = data[data.size() / 2];
+      |                  ^~~~
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:14: all] Error 1</pre>
+    </div>
+  </div>
+
+  <script src="crypto.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
